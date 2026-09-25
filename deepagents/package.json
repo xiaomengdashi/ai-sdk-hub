@@ -1,0 +1,26 @@
+{
+  "name": "langchain-deepagents-learning",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "LangChain Deep Agents（deepagents）学习示例（TypeScript）",
+  "scripts": {
+    "quickstart": "node --env-file-if-exists=.env src/quickstart.ts",
+    "filesystem": "node --env-file-if-exists=.env src/filesystem.ts",
+    "subagents": "node --env-file-if-exists=.env src/subagents.ts"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "dependencies": {
+    "@langchain/core": "^1.2.12",
+    "@langchain/langgraph": "^1.4.17",
+    "@langchain/langgraph-checkpoint": "^1.1.5",
+    "@langchain/langgraph-sdk": "^1.11.2",
+    "@langchain/openai": "^1.5.13",
+    "deepagents": "^1.14.1",
+    "langchain": "^1.5.11",
+    "langsmith": "^0.9.0",
+    "zod": "^4.6.5"
+  }
+}

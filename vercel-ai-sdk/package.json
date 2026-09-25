@@ -1,0 +1,19 @@
+{
+  "name": "vercel-ai-sdk-learning",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Vercel AI SDK 学习示例（TypeScript）",
+  "scripts": {
+    "quickstart": "node --env-file-if-exists=.env src/quickstart.ts",
+    "streaming": "node --env-file-if-exists=.env src/streaming.ts"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "dependencies": {
+    "@ai-sdk/openai-compatible": "^3.0.55",
+    "ai": "^7.0.113",
+    "zod": "^4.6.5"
+  }
+}

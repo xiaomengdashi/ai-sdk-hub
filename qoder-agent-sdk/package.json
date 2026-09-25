@@ -1,0 +1,17 @@
+{
+  "name": "qoder-agent-sdk-learning",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Qoder Agent SDK 学习示例（TypeScript）",
+  "scripts": {
+    "hello": "node --env-file-if-exists=.env src/hello.ts",
+    "quickstart": "node --env-file-if-exists=.env src/quickstart.ts"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "@qoder-ai/qoder-agent-sdk": "^1.0.49"
+  }
+}

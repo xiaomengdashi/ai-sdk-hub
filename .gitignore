@@ -1,0 +1,26 @@
+# 依赖
+node_modules/
+
+# 环境变量与密钥（.env.example 保留）
+.env
+.env.local
+.env.*.local
+*.pem
+
+# Node / TypeScript 构建产物
+dist/
+build/
+*.tsbuildinfo
+npm-debug.log*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# 编辑器 / 系统
+.DS_Store
+.idea/
+.vscode/

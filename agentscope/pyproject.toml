@@ -1,0 +1,9 @@
+[project]
+name = "agentscope-learning"
+version = "0.1.0"
+description = "AgentScope 2.x（阿里通义实验室）学习示例（Python）"
+requires-python = ">=3.12"
+dependencies = [
+    "agentscope>=2.0.8,<3",
+    "python-dotenv>=1.2.3",
+]
