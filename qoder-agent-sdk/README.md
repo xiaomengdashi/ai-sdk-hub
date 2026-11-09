@@ -40,3 +40,4 @@ npm 脚本通过 `node --env-file-if-exists=.env` 自动加载 PAT；若直接 `
 - 认证只走环境变量 `QODER_PERSONAL_ACCESS_TOKEN`，切勿硬编码 PAT，也不要把真实 token 写进 `.env.example`
 - `quickstart` 使用 `permissionMode: 'acceptEdits'`，嵌套 agent 会**自动修改当前目录的文件**（上次运行就重构了 `src/quickstart.ts` 并生成了 `test/`）；在真实仓库里跑要谨慎
 - 长短期记忆等部分能力为 TypeScript 端独占（这也是本文件夹选 TS 的原因）
+- 已安装版本：`@qoder-ai/qoder-agent-sdk@1.0.59`（2026-11-10 自 1.0.49 升级），导出与语法离线验证通过，示例代码零改动。升级当日实跑 `hello` 报 `access_token_invalid`：.env 里的 PAT 已失效，更新 PAT 后再跑

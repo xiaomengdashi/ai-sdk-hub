@@ -69,7 +69,7 @@ result.usage;                         // { inputTokens, outputTokens, totalToken
 
 ## 实测踩点
 
-以下都是装 `ai@7.0.113` 后翻 `.d.ts` + 真跑验证过的，网上大量 v4/v5 示例已过期：
+以下都是装 `ai@7.0.113` 后翻 `.d.ts` + 真跑验证过的（2026-11-10 升级 7.0.166 后离线复核仍成立），网上大量 v4/v5 示例已过期：
 
 - **没有 `Agent` 这个类**。v7 的 agent 类叫 `ToolLoopAgent`；`Experimental_Agent` 是它的**同一个函数**的别名（运行时 `Experimental_Agent === ToolLoopAgent` 为 true）。`Agent` 只是个 TS 接口（type），`new Agent(...)` 会直接报「不是构造函数」。
 - **工具参数字段叫 `inputSchema`**，不是 v4 的 `parameters`。写错了不报错，但模型收不到参数 schema。
@@ -82,7 +82,7 @@ result.usage;                         // { inputTokens, outputTokens, totalToken
 ## 备注
 
 - 凭证只走 `.env`（已被 gitignore），`.env.example` 是进 git 的模板，切勿把真实 Key 提交
-- 已安装版本：`ai@7.0.113`、`@ai-sdk/openai-compatible@3.0.55`、`zod@4.6.5`
+- 已安装版本：`ai@7.0.166`、`@ai-sdk/openai-compatible@3.0.87`、`zod@4.6.7`（2026-11-10 自 7.0.113 / 3.0.55 / 4.6.5 升级）。关键导出离线复核通过，示例代码零改动；LLM 实跑待网关修复后补跑
 - 两个示例都用本地 mock 的 OpenAI 兼容端点跑通过（3 个 step 的工具循环、流式增量与工具事件都验证过），所以代码路径是确定的；填上真实 `.env` 后即可直接跑
-- 官方文档的 agents 页面还讲了一个更高层的 `HarnessAgent`，但**它不在 `ai@7.0.113` 里**（实测 `'HarnessAgent' in ai` 为 false，`ai` 的 172 个导出里只有 `ToolLoopAgent`）—— 文档跑在了正式版前面，照抄会直接 import 失败
+- 官方文档的 agents 页面还讲了一个更高层的 `HarnessAgent`，但**它不在 `ai@7.0.166` 里**（7.0.113 与 7.0.166 两版实测 `'HarnessAgent' in ai` 均为 false，7.0.166 的 181 个导出里 agent 类仍只有 `ToolLoopAgent`）—— 文档跑在了正式版前面，照抄会直接 import 失败
 - 命名提醒：**不存在叫 `vercel-ai-agent-sdk` 的包**，Vercel 官方的 AI SDK 就是 npm 上的 `ai`，agent 能力在同一个包里

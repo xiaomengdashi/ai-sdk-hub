@@ -2,7 +2,7 @@
 
 官方文档：<https://docs.agentscope.io/latest/en/>
 源码：<https://github.com/agentscope-ai/agentscope>（阿里通义实验室 SysML 团队，Apache-2.0）
-PyPI：`agentscope`（本文件夹锁 2.0.8，要求 Python 3.11+）
+PyPI：`agentscope`（本文件夹锁 2.0.11，要求 Python 3.11+）
 
 AgentScope 是阿里的 agent 框架。**2.0 是一次彻底重写**：定位从「多 agent 编排库」变成了「production-ready 的 agent harness」——自带 ReAct 循环、内置编码工具（Bash / Read / Write / Edit / Glob / Grep）、权限系统 + 人工确认、上下文自动压缩、workspace 沙箱、中间件、A2A、FastAPI agent service。你只拼需要的部分。
 
@@ -85,7 +85,7 @@ from agentscope.console import launch_console
 await launch_console(agent)
 ```
 
-### 内置工具（2.0.8）
+### 内置工具（2.0.8 实测，2.0.11 未重跑）
 
 | 工具 | `is_read_only` |
 | --- | --- |
@@ -95,11 +95,11 @@ await launch_console(agent)
 
 工具执行环境由 `workspace` 抽象隔离，支持 local / Docker / Apple Container / Bubblewrap / E2B / OpenSandbox / Daytona / K8s（都在 extras 里，按需装）。
 
-## 坑（都在 2.0.8 上实测过）
+## 坑（2.0.8 实测；2026-11-10 升级 2.0.11 后关键条离线复核仍成立）
 
 1. **1.x 的 API 全没了**。`ReActAgent`、`MsgHub`、`agentscope.memory`、`agentscope.session`、`service.toolkit` 在 2.0.8 里都不存在——主类改叫 `agentscope.agent.Agent`，会话状态归 `agentscope.state.AgentState`，长期记忆改由 middleware（`AgenticMemoryMiddleware` / `Mem0Middleware` / `ReMeMiddleware`）提供。搜到的教程先确认是不是 2.x。
 
-2. **自定义工具默认权限是 ASK，不是 ALLOW**。`FunctionTool.check_permissions()` 源码原话是 *"Custom function tools must be explicitly allowed by the user."*。实测在纯脚本里（没有 console）它**既不报错也不挂住**，而是直接结束这一轮：`finished_reason` 是 `None`，最终文本是 `I'm waiting for your permission or the external execution to finish.`，你的函数根本没被调用。两个解法：
+2. **自定义工具默认权限是 ASK，不是 ALLOW**（2.0.11 翻 `check_permissions` 源码复核仍如此）。`FunctionTool.check_permissions()` 源码原话是 *"Custom function tools must be explicitly allowed by the user."*。实测在纯脚本里（没有 console）它**既不报错也不挂住**，而是直接结束这一轮：`finished_reason` 是 `None`，最终文本是 `I'm waiting for your permission or the external execution to finish.`，你的函数根本没被调用。两个解法：
 
    ```python
    FunctionTool(my_func, is_read_only=True)        # 走「只读快速通道」，所有模式自动放行
@@ -127,7 +127,7 @@ await launch_console(agent)
 
 7. **上下文不用你管，但会被注入额外消息**。`agent.state.context` 自己累积，多轮对话不需要手动传历史。同时 `InjectionConfig.inject_runtime_state` 默认是 `True`，每轮会往上下文塞一条 runtime state——实测发给模型的 role 序列是 `system, user, user`，不是你以为的 `system, user`。想关掉传 `injection_config=InjectionConfig(inject_runtime_state=False)`。
 
-8. **依赖很重**。`uv sync` 装完 94 个包，含 uvicorn / starlette / python-socketio / OpenTelemetry 全家 / mcp / numpy / tree-sitter。FastAPI 那套 agent service 不在 base 里，要装 `agentscope[service]`。其他 extras 还有 `workspace-docker`、`rag`、`memory-mem0`、`realtime`、`a2a`、`full` 等。
+8. **依赖很重**。`uv sync` 装完约 90 个包（2.0.8 时 94 个），含 uvicorn / starlette / python-socketio / OpenTelemetry 全家 / mcp / numpy / tree-sitter。FastAPI 那套 agent service 不在 base 里，要装 `agentscope[service]`。其他 extras 还有 `workspace-docker`、`rag`、`memory-mem0`、`realtime`、`a2a`、`full` 等。
 
 9. **`OpenAICredential.id` 不用传**，会自动生成一个 uuid hex；`base_url` 挂在 credential 上（不是 model 上），由 `OpenAIChatModel` 透传给底层的 `AsyncOpenAI`。`formatter` 不传会自动选 `OpenAIChatFormatter`。
 

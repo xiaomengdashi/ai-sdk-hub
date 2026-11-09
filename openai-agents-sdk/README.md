@@ -59,7 +59,7 @@ npm run third-party
 
 - **必须切 Chat Completions**：SDK 默认走 OpenAI 的 Responses API（`DEFAULT_OPENAI_API = "responses"`），而绝大多数第三方端点只兼容 Chat Completions，不切会直接报错。
 - **关掉 tracing**：`setTracingDisabled(true)`。trace 默认回传 OpenAI 平台，用第三方 key 必然失败。
-- **`run()` 不接受 `runConfig`**：v0.18.0 的 `SharedRunOptions` 里没有这个字段，网上大量示例已过期。想把 provider 限定在单次运行范围内，改用 `new Runner({ modelProvider: new OpenAIProvider({ apiKey, baseURL, useResponses: false }), tracingDisabled: true })`，然后 `runner.run(agent, prompt)`。
+- **`run()` 不接受 `runConfig`**：0.21.0 复核仍成立——`SharedRunOptions` 里没有这个字段（`runConfig` 只出现在 agent-as-tool 的选项里，别混），网上大量示例已过期。想把 provider 限定在单次运行范围内，改用 `new Runner({ modelProvider: new OpenAIProvider({ apiKey, baseURL, useResponses: false }), tracingDisabled: true })`，然后 `runner.run(agent, prompt)`。
 
 ## 核心模式（四步）
 
@@ -73,4 +73,4 @@ npm run third-party
 - 认证只走 `.env`（已被 git 忽略，勿提交），切勿把密钥硬编码进代码
 - 官方文档同时提供 Python 版（`pip install openai-agents`），本文件夹选 TypeScript 以便与 hub 里的 `qoder-agent-sdk/` 对比
 - 没有名为 `chatgpt-agent-sdk` 的公开包（npm / PyPI / GitHub 均无），OpenAI 官方的 Agent SDK 就是本文件夹这个 `@openai/agents`
-- 已安装版本：`@openai/agents@0.18.0`、`openai@7.23.0`、`zod@4.6.5`
+- 已安装版本：`@openai/agents@0.21.0`、`openai@7.54.0`、`zod@4.6.7`（2026-11-10 自 0.18.0 / 7.23.0 / 4.6.5 升级）。`Agent` / `run` / `setOpenAIAPI` / `setTracingDisabled` / `Runner` / `OpenAIProvider` 导出与示例语法离线验证通过，代码零改动；LLM 实跑待网关修复后补跑

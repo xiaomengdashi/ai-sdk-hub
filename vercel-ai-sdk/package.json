@@ -12,8 +12,8 @@
     "node": ">=22.18"
   },
   "dependencies": {
-    "@ai-sdk/openai-compatible": "^3.0.55",
-    "ai": "^7.0.113",
-    "zod": "^4.6.5"
+    "@ai-sdk/openai-compatible": "^3.0.87",
+    "ai": "^7.0.166",
+    "zod": "^4.6.7"
   }
 }

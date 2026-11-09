@@ -4,7 +4,7 @@
 
 Pi 是一个极简、可扩展的终端 coding agent（作者 Mario Zechner / badlogic，libGDX 的作者；现由 Earendil Works 维护，maintainers 里还有 Armin Ronacher / mitsuhiko）。它和 `claude-agent-sdk`、`@cursor/sdk` 同属「harness 型」SDK：内置 `read / bash / edit / write` 等文件工具、session 持久化、skills/extensions 扩展系统，SDK 就是把这套 harness 嵌进你自己的 Node 进程。
 
-**装包认准 `@earendil-works/pi-coding-agent`**（0.87.1，Node ≥22.19）。命名坑见文末踩点第 1 条。
+**装包认准 `@earendil-works/pi-coding-agent`**（1.5.0，Node ≥22.19）。命名坑见文末踩点第 1 条。
 
 本文件夹只连**第三方 OpenAI 兼容端点**（deepseek / dashscope / moonshot / openrouter / 本地 ollama 都行），不依赖任何官方云账号。
 
@@ -102,7 +102,7 @@ session.dispose();                            // 用完就关：abort、解绑�
 
 ## 实测踩点
 
-以下都是装 `@earendil-works/pi-coding-agent@0.87.1` 后翻 `.d.ts` / 官方源码 + 真跑验证过的：
+以下都是装 `@earendil-works/pi-coding-agent@0.87.1` 后翻 `.d.ts` / 官方源码 + 真跑验证过的（2026-11-10 升级 1.5.0：typecheck 零改动通过、`models` 实跑通过，`createAgentSession` / `ModelRuntime` / `SessionManager` / `defineTool` 导出与包内 docs/sdk.md 核对一致；quickstart / tools 的 LLM 实跑待网关修复后补跑）：
 
 - **包名有两个大坑**。老 scope `@mariozechner/pi` 现在是 pi-mono 里的 **GPU pods 管理工具**（bin 叫 `pi-pods`，跟 coding agent 无关），别装；`@mariozechner/pi-agent` 停在 0.9.0（2025-11）没人更新。coding agent 本体已迁到 `@earendil-works/pi-coding-agent`，配套 `@earendil-works/pi-ai`（LLM 接口层）/ `pi-agent-core`（agent 循环）同版本号一起发。
 - **Node 要求 ≥22.19**，engines 里钉死的；比本仓库其它 SDK 的 22.18 还高一点。

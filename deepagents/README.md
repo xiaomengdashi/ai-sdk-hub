@@ -61,7 +61,7 @@ const result = await agent.invoke({ messages: [{ role: "user", content: "..." }]
 // result.files    —— 虚拟文件系统内容，{ 路径: { content: string[]（按行）, ... } }
 ```
 
-### 内置工具（1.14.1 实测）
+### 内置工具（1.14.1 实测；1.16.3 离线核对注册名单未变）
 
 | 类别 | 工具 |
 | --- | --- |
@@ -71,13 +71,13 @@ const result = await agent.invoke({ messages: [{ role: "user", content: "..." }]
 
 `execute`（跑 shell）只在 `LocalShellBackend` / sandbox backend 上存在；默认 `StateBackend` 下拿不到，所以**默认配置既碰不到你的磁盘，也执行不了命令**。
 
-## 坑（都在 1.14.1 上核实过）
+## 坑（1.14.1 核实；2026-11-10 升级 1.16.3 后离线复核仍成立）
 
 1. **`systemPrompt` 传字符串是「前缀」，不是替换**。源码 `normalizeSystemPrompt()` 把 string / SystemMessage 一律当 `prefix`，harness 自带的 base prompt 仍然生效。想整段替换要传 `{ base: "..." }`。
 2. **peer dependencies 要自己装齐**：`langchain`、`@langchain/core`、`@langchain/langgraph`、`@langchain/langgraph-checkpoint`、`@langchain/langgraph-sdk`、`langsmith`。npm 7+ 会自动装，yarn 必须手动加。
 3. **`langsmith` 要钉在 `<0.10.0`**（本文件夹装的是 `0.9.0`）。装最新的 0.10.x 会跟 deepagents 的 peer 范围 `>=0.7.1 <0.10.0` 打架，npm 会报 ERESOLVE 警告。
 4. **`createDeepAgent()` 是同步的**，返回 `ReactAgent`（已编译的 LangGraph 图），直接 `.invoke` / `.stream` 即可。官方 README 里写的 `await createDeepAgent(...)` 也能跑，但那个 await 是空转。
-5. **官方 README 说有 `write_todos` 规划工具，1.14.1 的 JS bundle 里并没有**。`write_todos` 只出现在提示词文案中，state 里也没有 `todos` 字段（实测只有 `messages` 和 `files`）。Python 版才有完整的 todo 中间件。
+5. **官方 README 说有 `write_todos` 规划工具，1.14.1 / 1.16.3 的 JS bundle 里都没有注册**。`write_todos` 只出现在提示词文案中（1.16.3 的 "Plan Hygiene" 段落仍在提它），state 里也没有 `todos` 字段（实测只有 `messages` 和 `files`）。Python 版才有完整的 todo 中间件。
 6. **模型也可以传字符串**（如 `"openai:gpt-4o-mini"`，走 `initChatModel` 解析），但接第三方端点还是显式 `new ChatOpenAI({ configuration: { baseURL } })` 更清楚。`ChatOpenAI` 也会读 `OPENAI_BASE_URL` / `OPENAI_API_BASE` 环境变量。
 
 ## 安全提示
@@ -94,3 +94,8 @@ LANGSMITH_API_KEY=你的key
 ```
 
 不填也能跑。
+
+## 版本记录
+
+- 2026-11-10 升级到 `deepagents@1.16.3`（自 1.14.1），配套 `langchain@1.6.3`、`@langchain/core@1.3.5`、`@langchain/openai@1.8.2`、`@langchain/langgraph@1.7.2`、`@langchain/langgraph-checkpoint@1.2.2`、`@langchain/langgraph-sdk@1.15.0`、`zod@4.6.7`；`langsmith` 按坑 3 保持 `0.9.0`。新增 peer `@langchain/anthropic` 是 optional，不用装。
+- 升级验证：`createDeepAgent` 导出与三个示例语法离线通过；`normalizeSystemPrompt` 前缀语义、内置工具注册名单、`write_todos` 仅提示词文案三条翻 bundle 复核未变。示例代码零改动；三个脚本的 LLM 实跑待网关修复后补跑。

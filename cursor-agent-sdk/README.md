@@ -88,7 +88,7 @@ await Agent.resume(agent.agentId, { model, tools });  // 进程重启后接着�
 
 账号级操作挂在 `Cursor` 上：`Cursor.me()`、`Cursor.models.list()`、`Cursor.repositories.list()`、`Cursor.auth.login/logout/status()`、`Cursor.configure({ local: { store } })`。
 
-## 坑（1.0.32 上翻 `.d.ts` + 实跑核实）
+## 坑（1.0.32 上翻 `.d.ts` + 实跑核实，1.3.1 复核仍成立）
 
 - **`tools` 一定要收窄，否则 agent 会真改你的文件**。不传 `tools` = 该模型的默认工具集，里面含 `shell` / `edit` / `write` / `delete`。本文件夹所有示例都传了只读集 `["read","grep","glob","ls"]`，要让它动手自己往 `src/config.ts` 的 `readOnlyTools` 里加。
 - **`"shell"` 和 `"mcp"` 是能力组，不是单个工具**：`"shell"` 连带授予 shell stdin 写入，`"mcp"` 连带授予整个 MCP 工具族 —— **包括 `customTools`**。所以用自定义工具时 `tools` 里漏了 `"mcp"`，工具会静默不生效。
@@ -108,8 +108,8 @@ await Agent.resume(agent.agentId, { model, tools });  // 进程重启后接着�
 
 ## 备注
 
-- 已安装版本：`@cursor/sdk@1.0.32` + 自动带上的 `@cursor/sdk-darwin-arm64@1.0.32`（2026-09-22 发布，repo `cursor/cursor`，Anysphere 官方）；devDeps 只有 `typescript` + `@types/node`
-- **验证到什么程度**：`npm run typecheck`（tsc 7.0.2）对全部 6 个 src 文件零报错，SDK 在 Node ESM 下 import 正常、`Agent` / `Cursor` 的静态方法逐个核对过、缺凭证时按预期抛出上面那条中文提示、`.env` 加载与 gitignore 都实测过。**2026-09-25 已用真实 API Key 连官方后端全量实跑**：`models`（41 个模型）、`quickstart`（`Agent.prompt` 一发即走，Auto 模型 23s）、`streaming`（完整事件流 + 终态挂 run 句柄）、`custom-tools`（`"mcp"` 能力组下 `get_weather` 两次调用 + 同会话第二轮追问 + `Agent.resume` 用的 agentId）全部通过；唯一例外是 `getUsage()` 403（账号未开通，见上）。`login` 示例未跑（已有 Key）。
+- 已安装版本：`@cursor/sdk@1.3.1` + 自动带上的 `@cursor/sdk-darwin-arm64@1.3.1`（repo `cursor/cursor`，Anysphere 官方）；devDeps 只有 `typescript` + `@types/node`。2026-11-10 自 1.0.32 升级，示例代码零改动
+- **验证到什么程度**：`npm run typecheck`（tsc 7.0.2）对全部 6 个 src 文件零报错，SDK 在 Node ESM 下 import 正常、`Agent` / `Cursor` 的静态方法逐个核对过、缺凭证时按预期抛出上面那条中文提示、`.env` 加载与 gitignore 都实测过。**2026-09-25 已用真实 API Key 连官方后端全量实跑**：`models`（41 个模型）、`quickstart`（`Agent.prompt` 一发即走，Auto 模型 23s）、`streaming`（完整事件流 + 终态挂 run 句柄）、`custom-tools`（`"mcp"` 能力组下 `get_weather` 两次调用 + 同会话第二轮追问 + `Agent.resume` 用的 agentId）全部通过；唯一例外是 `getUsage()` 403（账号未开通，见上）。`login` 示例未跑（已有 Key）。**2026-11-10 升级 1.3.1 后重跑**：typecheck + `models` / `quickstart` / `streaming` / `custom-tools` 四条再次全部通过（含 MCP 自定义工具与 `getUsage()` 403 兜底），示例代码零改动。
 - 凭证只走 `.env`（已被 gitignore），`.env.example` 是进 git 的模板，切勿把真实 Key 提交
 - `npm run login` 铸出来的 Key 会明文存在 `~/.cursor/sdk/auth.json`（0600 权限），`src/login.ts` 故意**不把它打印到终端**；想撤销去 dashboard 的 API Keys 页面
 - 云端 agent 的 id 以 `bc-` 开头，`Agent.get/list/archive/delete` 靠这个前缀自动路由到云 API；`get` / `archive` / `delete` 都是 cloud-only
