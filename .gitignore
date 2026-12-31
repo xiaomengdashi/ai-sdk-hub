@@ -1,24 +1,35 @@
 # 依赖
 node_modules/
+.venv/
+venv/
 
 # 环境变量与密钥（.env.example 保留）
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
 *.pem
+*.key
 
 # Node / TypeScript 构建产物
 dist/
 build/
+coverage/
 *.tsbuildinfo
 npm-debug.log*
 
-# Python
+# Python 缓存与构建产物
 __pycache__/
 *.py[cod]
-.venv/
-venv/
 *.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# 日志
+*.log
+
+# 本地测试 / 工具产物（仅根目录）
+/output/
 
 # 编辑器 / 系统
 .DS_Store

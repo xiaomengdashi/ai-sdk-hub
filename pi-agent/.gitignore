@@ -1,5 +1,18 @@
+# 依赖
 node_modules/
+
+# 环境变量与密钥（.env.example 保留）
 .env
-*.log
+.env.*
+!.env.example
+
+# 构建产物
+dist/
+*.tsbuildinfo
+
+# 运行时状态（含 auth.json 凭据）与沙盒
 .pi-agent/
 sandbox/
+
+# 日志
+*.log

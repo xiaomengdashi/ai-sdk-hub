@@ -1,0 +1,14 @@
+# 依赖
+node_modules/
+
+# 环境变量与密钥（.env.example 保留）
+.env
+.env.*
+!.env.example
+
+# 构建产物
+dist/
+*.tsbuildinfo
+
+# 日志
+*.log
