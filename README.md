@@ -6,11 +6,11 @@
 
 自带 agent 循环和工具（读写文件、跑命令、搜索代码），你只给任务、划权限、收事件。
 
-### [Claude Studio](claude-agent-sdk/README.md)（Claude Agent SDK）
+### [Claude Agent SDK](claude-agent-sdk/README.md)
 
-一个完整的本地应用，有浏览器和 Electron 桌面两个入口。分 Chat 和 Work / Code 两种模式：Chat 用于问答和起草，不碰本地文件；Work 绑定一个工作区，让 agent 在里面编程和处理文件。
+Anthropic 官方的 TypeScript SDK，把 Claude Code 这个成品 coding agent 嵌进自己的 Node 进程：`query()` 拉起随包发布的 `claude` 子进程，带上 Read / Edit / Bash / Glob / Grep / Agent 等内置工具跑 agent loop，消息按 `system` / `assistant` / `user` / `result` 四类流回来。模型只能走 Claude Code 支持的凭证，子进程默认会读本机的 `~/.claude` 配置，想隔离要显式传参。示例覆盖列模型、一发即走、流式增量、进程内 MCP 工具、权限回调、hooks、子 agent、结构化输出和本地会话读写。
 
-界面把 SDK 的主要能力都走了一遍：逐字流式输出、可折叠的工具调用卡片、内联权限确认、会话续聊、自定义工具、外部 MCP、子 agent、结构化输出和活动日志；此外还有会话摘要和模型与密钥管理。Work 右侧还有文件编辑、Git 变更、终端和预览面板。
+基于它做的完整应用 Claude Studio（浏览器 + Electron 桌面）已拆成独立仓库，不在本仓库里。
 
 ### [Cursor Agent SDK](cursor-agent-sdk/README.md)
 
