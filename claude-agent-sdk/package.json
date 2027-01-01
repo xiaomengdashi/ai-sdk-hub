@@ -1,0 +1,30 @@
+{
+  "name": "claude-agent-sdk-learning",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Claude Agent SDK 学习示例（TypeScript）",
+  "scripts": {
+    "models": "node --env-file-if-exists=.env src/models.ts",
+    "quickstart": "node --env-file-if-exists=.env src/quickstart.ts",
+    "streaming": "node --env-file-if-exists=.env src/streaming.ts",
+    "custom-tools": "node --env-file-if-exists=.env src/custom-tools.ts",
+    "permissions": "node --env-file-if-exists=.env src/permissions.ts",
+    "hooks": "node --env-file-if-exists=.env src/hooks.ts",
+    "subagents": "node --env-file-if-exists=.env src/subagents.ts",
+    "structured": "node --env-file-if-exists=.env src/structured.ts",
+    "sessions": "node --env-file-if-exists=.env src/sessions.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.3.358",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "typescript": "^7.0.2"
+  }
+}
