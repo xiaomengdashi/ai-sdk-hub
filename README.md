@@ -10,8 +10,6 @@
 
 Anthropic 官方的 TypeScript SDK，把 Claude Code 这个成品 coding agent 嵌进自己的 Node 进程：`query()` 拉起随包发布的 `claude` 子进程，带上 Read / Edit / Bash / Glob / Grep / Agent 等内置工具跑 agent loop，消息按 `system` / `assistant` / `user` / `result` 四类流回来。模型只能走 Claude Code 支持的凭证，子进程默认会读本机的 `~/.claude` 配置，想隔离要显式传参。示例覆盖列模型、一发即走、流式增量、进程内 MCP 工具、权限回调、hooks、子 agent、结构化输出和本地会话读写。
 
-基于它做的完整应用 Claude Studio（浏览器 + Electron 桌面）已拆成独立仓库，不在本仓库里。
-
 ### [Cursor Agent SDK](cursor-agent-sdk/README.md)
 
 把 Cursor 的 agent harness 嵌进自己的 Node 进程。模型推理走 Cursor 托管，代码执行可以放在本地目录，也可以放到 Cursor 的隔离 VM 里跑。`run.stream()` 给出完整的事件流（思考、输出、工具调用、子 agent、用量、生命周期），想要逐 token 的增量可以改用 `send()` 的回调。示例覆盖列模型、一发即走、流式事件、进程内自定义工具和同一会话的多轮追问。
