@@ -1,0 +1,14 @@
+[project]
+name = "antigravity-sdk-learning"
+version = "0.1.0"
+description = "Google Antigravity 官方 Python SDK（google-antigravity）学习示例"
+requires-python = ">=3.10"
+dependencies = [
+    "google-antigravity>=0.1.24",
+    "python-dotenv>=1.0.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+]
