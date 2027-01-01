@@ -1,0 +1,24 @@
+{
+  "name": "xai-sdk-learning",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "xAI 官方 TypeScript SDK（@xai-official/sdk）学习示例",
+  "scripts": {
+    "models": "node --env-file-if-exists=.env src/models.ts",
+    "quickstart": "node --env-file-if-exists=.env src/quickstart.ts",
+    "streaming": "node --env-file-if-exists=.env src/streaming.ts",
+    "tools": "node --env-file-if-exists=.env src/tools.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "dependencies": {
+    "@xai-official/sdk": "0.2.8"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "typescript": "^7.0.2"
+  }
+}

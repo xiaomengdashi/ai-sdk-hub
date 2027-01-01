@@ -21,6 +21,7 @@ npm run models       # 列模型 + 校验 Key（GET /models、GET /api-key）
 npm run quickstart   # 最简一发：responses.create → toText() + usage
 npm run streaming    # 流式：on("text") / on("reasoning") → done()
 npm run tools        # 函数工具多轮循环：add → multiply → 最终回答
+npm run typecheck    # tsc --noEmit 纯类型检查，不产出
 ```
 
 npm script 带 `--env-file-if-exists=.env`，配置自动加载。走官方就把 baseURL 填 `https://api.x.ai/v1`、Key 填 console.x.ai 的 `XAI_API_KEY`。
@@ -65,4 +66,4 @@ const call = r.output.find(isFunctionCall);
 
 命名坑：npm `xai-sdk`、`grok-sdk`、`xai`、`grok-code` 都不是官方包；官方 TS 包唯一是 `@xai-official/sdk`（另有 PyPI `xai-sdk` 和 Rust CLI `grok-build`）。
 
-验证：`@xai-official/sdk@0.2.8`，4 个示例均经网关实跑通过（网关无 grok 模型，用 `openrouter/free` 验证的是 SDK 的 API 面与协议，换官方端点 + grok 模型即同一套代码）。
+验证：`npm run typecheck`（strict）零报错；`@xai-official/sdk@0.2.8`，4 个示例均经网关实跑通过（网关无 grok 模型，用 `openrouter/free` 验证的是 SDK 的 API 面与协议，换官方端点 + grok 模型即同一套代码）。
