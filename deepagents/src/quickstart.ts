@@ -1,5 +1,6 @@
 // Deep Agents quickstart：createDeepAgent() 直接给你一个「电池全含」的 agent harness，
-// 自带 write_todos（规划）、read/write/edit/ls/glob/grep（虚拟文件系统）、task（子 agent 委派）。
+// 内置 read_file/write_file/edit_file/ls/glob/grep（虚拟文件系统）、task（子 agent 委派）。
+// 注意：JS 版并未注册 write_todos 规划工具，它只出现在提示词文案里（详见 README 坑 4）。
 import { createDeepAgent } from "deepagents";
 import { tool } from "langchain";
 import { z } from "zod";
