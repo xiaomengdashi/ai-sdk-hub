@@ -1,0 +1,25 @@
+{
+  "name": "gemini-sdk-learning",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Google Gemini 官方 TypeScript SDK（@google/genai）学习示例",
+  "scripts": {
+    "models": "node --env-file-if-exists=.env src/models.ts",
+    "quickstart": "node --env-file-if-exists=.env src/quickstart.ts",
+    "streaming": "node --env-file-if-exists=.env src/streaming.ts",
+    "tools": "node --env-file-if-exists=.env src/tools.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.ts"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "dependencies": {
+    "@google/genai": "3.6.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "typescript": "7.0.2"
+  }
+}
