@@ -6,7 +6,8 @@
   "description": "OpenAI Agents SDK 学习示例（TypeScript）",
   "scripts": {
     "quickstart": "node --env-file-if-exists=.env src/quickstart.ts",
-    "third-party": "node --env-file-if-exists=.env src/third-party-model.ts"
+    "third-party": "node --env-file-if-exists=.env src/third-party-model.ts",
+    "tool": "node --env-file-if-exists=.env src/calculator.ts"
   },
   "engines": {
     "node": ">=24"
